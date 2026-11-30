@@ -108,6 +108,14 @@ const ADRIAN_DELIVERABLES = [
   },
 ];
 
+
+function bookriseEmailEscape(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function bookriseEmailHtml(title,bodyHtml,preheader){
+ const logo='https://bookrisecentre.com/public/assets/aistudio/A880DB7F-19B0-4625-8744-040D94A8435B_e207c5d0.png';
+ return '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;background:#f2f4f7;font-family:Arial,Helvetica,sans-serif;color:#29354a"><div style="display:none;max-height:0;overflow:hidden">'+bookriseEmailEscape(preheader||title)+'</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f4f7;padding:24px 10px"><tr><td align="center"><table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#fff;border-radius:14px;overflow:hidden"><tr><td align="center" style="background:#0b1b3d;padding:28px 24px"><img src="'+logo+'" width="112" alt="BookRise Centre" style="display:block;width:112px;max-width:100%;height:auto;margin:0 auto 12px"><div style="font-size:11px;letter-spacing:2px;color:#d4af37;font-weight:bold">BOOKRISE CENTRE</div></td></tr><tr><td style="padding:30px 28px"><h1 style="margin:0 0 20px;color:#0b1b3d;font-size:24px;line-height:1.4">'+bookriseEmailEscape(title)+'</h1>'+bodyHtml+'</td></tr><tr><td style="background:#f8f9fb;border-top:1px solid #e5e9f0;padding:22px;text-align:center;font-size:12px;line-height:1.7;color:#647084"><strong style="color:#0b1b3d">BookRise Centre</strong><br>Where Books Gain Visibility &amp; Authors Gain Recognition<br><a href="mailto:hello@bookrisecentre.com" style="color:#a17b19;text-decoration:none">hello@bookrisecentre.com</a><br><a href="https://bookrisecentre.com" style="color:#a17b19;text-decoration:none">bookrisecentre.com</a></td></tr></table></td></tr></table></body></html>';
+}
+function bookriseEmailP(text){return '<p style="margin:0 0 16px;font-size:15px;line-height:1.75;color:#39465b">'+bookriseEmailEscape(text)+'</p>';}
+
 const SERVICES = [
   {
     id: 'publishing-support',
@@ -3922,7 +3930,7 @@ const status=document.getElementById('status');document.getElementById('go').onc
       let d;
       try { d = await request.json(); } catch { return json({ error: 'Invalid subscription request.' }, 400); }
       const email = typeof d.email === 'string' ? d.email.trim().toLowerCase().slice(0, 180) : '';
-      if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) return json({ error: 'Please enter a valid email address.' }, 400);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: 'Please enter a valid email address.' }, 400);
       const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
       const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip));
       const ipHash = Array.from(new Uint8Array(digest)).map(x => x.toString(16).padStart(2, '0')).join('');
@@ -3937,16 +3945,16 @@ const status=document.getElementById('status');document.getElementById('go').onc
       if (!alreadySubscribed && env.RESEND_API_KEY) {
         const fromAddr = env.NEWSLETTER_FROM_EMAIL || env.ENQUIRY_FROM_EMAIL || 'noreply@bookrisecentre.com';
         const notifyTo = env.NEWSLETTER_NOTIFY_EMAIL || env.ENQUIRY_NOTIFY_EMAIL || 'hello@bookrisecentre.com';
-        const sendEmail = async (to, subject, textBody) => {
+        const sendEmail = async (to, subject, textBody, htmlBody) => {
           const response = await fetch('https://api.resend.com/emails', {
             method: 'POST',
             headers: { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json' },
-            body: JSON.stringify({ from: fromAddr, to: [to], subject, text: textBody })
+            body: JSON.stringify({ from: fromAddr, to: [to], subject, text: textBody, ...(htmlBody ? { html: htmlBody } : {}) })
           });
           if (!response.ok) throw new Error('Email provider rejected the message: ' + response.status);
         };
         try {
-          await sendEmail(email, 'Welcome to the BookRise Centre Newsletter', 'Welcome to BookRise Centre. Thank you for joining our newsletter. We look forward to sharing thoughtful publishing insights, author resources and practical book-marketing ideas with you.\n\nYou can reply to this email if you have a question.\n\nBookRise Centre\nhello@bookrisecentre.com');
+          await sendEmail(email, 'Welcome to the BookRise Centre Newsletter', 'Welcome to BookRise Centre. Thank you for joining our newsletter. We look forward to sharing thoughtful publishing insights, author resources and practical book-marketing ideas with you.\n\nYou can reply to this email if you have a question.\n\nBookRise Centre\nhello@bookrisecentre.com', bookriseEmailHtml('Welcome to BookRise Centre',bookriseEmailP('Thank you for joining our newsletter.')+bookriseEmailP('We look forward to sharing thoughtful publishing insights, author resources and practical book-marketing ideas with you.')+bookriseEmailP('If you ever have a question, simply reply to this email. We are glad to have you with us.'),'Welcome to the BookRise Centre newsletter'));
           await sendEmail(notifyTo, 'New BookRise Centre newsletter subscriber', 'A new newsletter subscription was received.\nEmail: ' + email + '\nSubscribed: ' + new Date().toISOString());
         } catch (err) {
           console.warn('Newsletter email automation failed:', err.message);
@@ -4034,7 +4042,8 @@ const status=document.getElementById('status');document.getElementById('go').onc
               from: fromAddr,
               to: [email],
               subject: 'We have received your enquiry | BookRise Centre',
-              text: 'Dear ' + name + ',\\n\\nThank you for contacting BookRise Centre. We have received your enquiry and our team will review the details. Your reference number is ' + referenceId + '.\\n\\nRequested service: ' + service + '\\nBook title: ' + (title || 'Not specified') + '\\n\\nWe appreciate your interest and will follow up using the contact details you provided.\\n\\nBookRise Centre\\nhello@bookrisecentre.com'
+              text: 'Dear ' + name + ',\n\nThank you for contacting BookRise Centre. We have received your enquiry and our team will review the details. Your reference number is ' + referenceId + '.\n\nRequested service: ' + service + '\nBook title: ' + (title || 'Not specified') + '\n\nWe appreciate your interest and will follow up using the contact details you provided.\n\nBookRise Centre\nhello@bookrisecentre.com',
+              html: bookriseEmailHtml('We have received your enquiry',bookriseEmailP('Dear '+name+',')+bookriseEmailP('Thank you for contacting BookRise Centre. We have successfully received your enquiry. Our team will review the details and follow up using the contact details you provided.')+'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8f9fb;border:1px solid #e5e9f0;border-radius:8px;margin:20px 0"><tr><td style="padding:15px;font-size:14px;line-height:1.8;color:#39465b"><strong>Reference:</strong> '+bookriseEmailEscape(referenceId)+'<br><strong>Requested service:</strong> '+bookriseEmailEscape(service)+'<br><strong>Book title:</strong> '+bookriseEmailEscape(title||'Not specified')+'</td></tr></table>'+bookriseEmailP('Please keep your reference number for your records. We appreciate the opportunity to support your publishing journey.'),'Your enquiry has been received by BookRise Centre')
             })
           });
           if (!customerEmail.ok) console.warn('Customer acknowledgement email failed:', customerEmail.status);
