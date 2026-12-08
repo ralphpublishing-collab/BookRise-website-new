@@ -423,7 +423,7 @@ const PROJECTS = [
       'Custom navy linen and brushed gold-foil hardcover design',
       'Storefront positioning, executive synopsis, and category placement',
     ],
-    image: ASSETS.books.executive,
+    image: ASSETS.books.purpose,
     quote:
       'BookRise Centre completely transformed my manuscript. Their developmental editing was sharp, and the cover design for The Executive Edge gave it the premium, authoritative look I needed for the business market.',
   },
@@ -457,7 +457,7 @@ const PROJECTS = [
       'Keyword, BISAC category, and retail listing optimization',
       'Coordinated launch-window campaign plan and progress reporting',
     ],
-    image: ASSETS.books.purpose,
+    image: ASSETS.books.executive,
     quote:
       'They do not just design a cover; they position the whole book. The promotional strategy and metadata optimization they did for Lead with Purpose made my launch much smoother.',
   },
