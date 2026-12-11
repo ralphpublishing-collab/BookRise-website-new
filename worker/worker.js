@@ -307,7 +307,7 @@ const TEAM = [
     initials: 'RA',
     name: 'Raphael Adebayo',
     role: 'Publishing & Book Promotion Specialist',
-    email: 'rapheal@bookrisecentre.com',
+    email: 'raphael@bookrisecentre.com',
     photo: ASSETS.team.rapheal,
     framedScreenshot: true,
     focus: '50% 3%',
