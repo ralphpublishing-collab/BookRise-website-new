@@ -305,7 +305,7 @@ const TEAM = [
   {
     id: 'rapheal',
     initials: 'RA',
-    name: 'Rapheal Adebayo',
+    name: 'Raphael Adebayo',
     role: 'Publishing & Book Promotion Specialist',
     email: 'rapheal@bookrisecentre.com',
     photo: ASSETS.team.rapheal,
@@ -314,7 +314,7 @@ const TEAM = [
     scale: '1.28',
     bio: 'Combines hands-on publishing preparation with practical campaign execution, helping authors bridge the gap between finishing a manuscript and presenting it persuasively to the marketplace.',
     officeSummary:
-      'Day-to-day at BookRise Centre, Rapheal translates a book’s core themes into clear promotional messaging, builds campaign rollouts, and manages visual and written promotion assets, ensuring the book’s positioning stays consistent across cover design, listings, and outreach.',
+      'Day-to-day at BookRise Centre, Raphael translates a book’s core themes into clear promotional messaging, builds campaign rollouts, and manages visual and written promotion assets, ensuring the book’s positioning stays consistent across cover design, listings, and outreach.',
     workflow: [
       'Audits manuscript positioning and identifies the strongest hooks for target reader segments.',
       'Coordinates promotional asset production, including launch banners, author spotlights, and trailer briefs.',
@@ -342,7 +342,7 @@ const TEAM = [
       'Tracks outreach correspondence, review-copy dispatches, and interview or feature confirmations.',
       'Maintains transparent reporting logs so authors see every outreach touchpoint completed.',
     ],
-    collaboration: 'Works alongside Rapheal Adebayo on launch-month audience momentum and Moses O. Lane on discoverability alignment.',
+    collaboration: 'Works alongside Raphael Adebayo on launch-month audience momentum and Moses O. Lane on discoverability alignment.',
   },
   {
     id: 'benjamin',
@@ -363,7 +363,7 @@ const TEAM = [
       'Reviews campaign checklists ahead of scheduled release milestones to prevent launch bottlenecks.',
       'Supports client communication and revision coordination during active promotional cycles.',
     ],
-    collaboration: 'Works hand-in-hand with Rapheal Adebayo on promotional production and Stephen O. Quill on technical delivery deadlines.',
+    collaboration: 'Works hand-in-hand with Raphael Adebayo on promotional production and Stephen O. Quill on technical delivery deadlines.',
   },
   {
     id: 'stephen',
