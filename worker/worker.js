@@ -2834,6 +2834,14 @@ function renderShell(currentPath, title, desc, body) {
     url: 'https://bookrisecentre.com',
     description: 'Independent online literary support organisation providing publishing guidance, editorial services, cover design, book promotion, and author support.',
     email: 'hello@bookrisecentre.com',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '987 Oakwood Crescent',
+      addressLocality: 'Brooklyn',
+      addressRegion: 'NY',
+      postalCode: '11298',
+      addressCountry: 'US',
+    },
     logo: 'https://bookrisecentre.com' + ASSETS.monogram,
     sameAs: ['https://www.instagram.com/bookrisecentre', 'https://x.com/bookrisecentre'],
     contactPoint: {
