@@ -2829,12 +2829,19 @@ function renderShell(currentPath, title, desc, body) {
   <link rel="icon" type="image/png" href="${ASSETS.monogram}">
   <script type="application/ld+json">${JSON.stringify({
     '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
+    '@type': 'Organization',
     name: 'BookRise Centre',
-    description: 'Coordinated publishing, editorial, cover design, video promotion, and book-marketing services with full author ownership.',
+    url: 'https://bookrisecentre.com',
+    description: 'Independent online literary support organisation providing publishing guidance, editorial services, cover design, book promotion, and author support.',
     email: 'hello@bookrisecentre.com',
-    address: { '@type': 'PostalAddress', streetAddress: '987 Oakwood Crescent', addressLocality: 'Brooklyn', addressRegion: 'NY', postalCode: '11298', addressCountry: 'US' },
+    logo: 'https://bookrisecentre.com' + ASSETS.monogram,
     sameAs: ['https://www.instagram.com/bookrisecentre', 'https://x.com/bookrisecentre'],
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer support',
+      email: 'hello@bookrisecentre.com',
+      availableLanguage: ['English'],
+    },
   })}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
